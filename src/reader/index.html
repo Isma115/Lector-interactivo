@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src https://*.localhost; base-uri 'none'; form-action 'none'">
+<title>Lector interactivo</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="loadActivity" role="status" hidden></div>
+<div id="chrome">
+  <div id="toolbar" hidden>
+    <button id="openBtn" class="icon-btn" type="button" aria-label="Abrir libro" title="Abrir libro">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h6l2 2h10v12H3z"></path></svg>
+    </button>
+    <button id="closeBtn" class="icon-btn" type="button" aria-label="Cerrar libro" title="Cerrar libro">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"></path></svg>
+    </button>
+    <button id="indexBtn" class="icon-btn" type="button" aria-label="Mostrar índice" title="Mostrar índice" aria-expanded="false" aria-controls="indexPanel">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>
+    </button>
+    <div id="bookTitle" class="book-title"></div>
+    <div id="pagePosition" class="page-position" aria-label="Página actual"></div>
+    <div id="loadingText" class="loading-text" role="status" hidden>Cargando…</div>
+    <button id="prevBtn" class="icon-btn" type="button" aria-label="Página anterior" title="Página anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 5l-7 7 7 7"></path></svg>
+    </button>
+    <button id="nextBtn" class="icon-btn" type="button" aria-label="Página siguiente" title="Página siguiente">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 5l7 7-7 7"></path></svg>
+    </button>
+  </div>
+  <nav id="indexPanel" aria-label="Índice del libro" hidden>
+    <ol id="indexList"></ol>
+  </nav>
+  <div id="warningBox" class="notice warning" role="alert" hidden>
+    <span id="warningText"></span>
+  </div>
+  <div id="errorBox" class="notice error" role="alert" hidden>
+    <span id="errorText"></span>
+    <button id="retryBtn" class="text-btn" type="button">Reintentar</button>
+  </div>
+  <section id="editorControls" aria-label="Modo edición" hidden>
+    <div class="editor-bar">
+      <div id="editorWelcome" class="editor-bar">
+        <button id="editorNewBtn" class="editor-btn" type="button" aria-expanded="false" aria-controls="editorCreateForm">Nuevo</button>
+        <button id="editorOpenFolderBtn" class="editor-btn" type="button">Abrir carpeta</button>
+      </div>
+      <div id="editorProject" class="editor-bar" hidden>
+        <strong id="editorProjectName"></strong>
+        <button id="editorRefreshBtn" class="editor-btn" type="button">Actualizar vista previa</button>
+        <button id="editorExportBtn" class="editor-btn" type="button">Exportar…</button>
+        <button id="editorConversationToggle" class="editor-btn" type="button" aria-controls="editorConversation" aria-expanded="false">Conversación</button>
+      </div>
+      <button id="editorBackBtn" class="editor-btn" type="button">Volver a lectura</button>
+    </div>
+    <form id="editorCreateForm" class="editor-actions" hidden>
+      <label for="editorTitle">Título del libro</label>
+      <input id="editorTitle" required type="text">
+      <button id="editorCreateBtn" class="editor-btn" type="submit">Elegir carpeta vacía…</button>
+    </form>
+    <div id="editorProgress" class="editor-bar">
+      <div id="generationStatus" role="status" hidden>Generando contenido con IA…</div>
+      <p id="editorStatus" role="status" hidden></p>
+      <button id="editorCancelBtn" class="editor-btn" type="button" hidden>Cancelar turno</button>
+    </div>
+    <p id="editorIssue" role="alert" hidden></p>
+    <section id="editorPermission" class="editor-permission" aria-labelledby="editorPermissionTitle" hidden>
+      <h2 id="editorPermissionTitle" tabindex="-1">Solicitud del agente</h2>
+      <p id="editorPermissionDescription"></p>
+      <div id="editorPermissionOptions" class="editor-bar"></div>
+    </section>
+    <div id="editorConversation" class="editor-actions" hidden>
+      <div id="editorTranscript" class="editor-transcript" role="region" aria-label="Conversación" tabindex="0"></div>
+      <form id="editorSendForm">
+        <div class="editor-selection">
+          <div class="editor-choice">
+            <label for="editorProvider">Agente</label>
+            <select id="editorProvider"></select>
+          </div>
+          <div class="editor-choice">
+            <label for="editorModel">Modelo</label>
+            <select id="editorModel"></select>
+          </div>
+          <div class="editor-choice">
+            <label for="editorEffort">Razonamiento</label>
+            <select id="editorEffort" disabled></select>
+          </div>
+          <label id="editorCustomRow" for="editorCustomModel" hidden>ID del modelo
+            <input id="editorCustomModel" type="text" spellcheck="false" maxlength="256">
+          </label>
+          <button id="editorDetectBtn" class="editor-btn" type="button">Detectar CLI</button>
+          <p id="editorProviderIssue" role="status" hidden></p>
+        </div>
+        <div class="editor-actions">
+          <label id="promptLabel" for="editorPrompt">Petición</label>
+          <textarea id="editorPrompt" rows="3" required></textarea>
+        </div>
+        <div class="editor-command-row">
+          <button id="editorSendBtn" class="editor-btn" type="submit">Enviar</button>
+          <button id="dismissEdit" class="editor-btn" type="button" hidden>Cancelar</button>
+          <span id="editHint" role="status" hidden></span>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div id="pages" hidden><div id="inline" class="inline-edit" hidden><pre id="liveCode" hidden></pre></div></div>
+<input id="bookScroll" type="range" min="0" max="0" value="0" aria-label="Desplazamiento del libro" aria-orientation="vertical" disabled hidden>
+<main id="startPanel">
+  <button id="startOpenBtn" class="start-btn" type="button">Abrir libro</button>
+</main>
+
+<script type="module" src="./index.js"></script>
+</body>
+</html>

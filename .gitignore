@@ -1,0 +1,7 @@
+target/
+node_modules/
+out/
+dist/
+dist-test/
+dist-tools/
+*.libi

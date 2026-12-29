@@ -1,0 +1,3 @@
+Formato nuevo: documento de gran tamaño facil de recorrer que contenga interacción, UI, animaciones svg compatibles etc
+
+Lector de dichos documentos, facilmente, página por página

@@ -1,0 +1,14 @@
+{
+  "format": "libi",
+  "version": 1,
+  "id": "bfeafa64-0fbf-47ca-a137-193482776c3a",
+  "title": "Inteligencia artificial desde cero",
+  "startPage": "portada",
+  "pages": [
+    { "id": "portada", "title": "Portada", "path": "pages/portada/index.html" },
+    { "id": "que-es-la-ia", "title": "Qué es la IA", "path": "pages/que-es-la-ia/index.html" },
+    { "id": "datos-aprendizaje", "title": "Datos y aprendizaje automático", "path": "pages/datos-aprendizaje/index.html" },
+    { "id": "redes-neuronales", "title": "Redes neuronales y aprendizaje profundo", "path": "pages/redes-neuronales/index.html" },
+    { "id": "ia-generativa", "title": "IA generativa y modelos de lenguaje", "path": "pages/ia-generativa/index.html" }
+  ]
+}

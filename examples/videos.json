@@ -1,0 +1,206 @@
+[
+  {
+    "file": "video-que-es-la-ia.mp4",
+    "colors": [
+      "0x10233b",
+      "0x1e6f5c",
+      "0xb3541e"
+    ],
+    "accent": "0xffb800",
+    "slides": [
+      [
+        "¿Qué es la IA?",
+        "Reglas escritas a mano frente a aprender de ejemplos"
+      ],
+      [
+        "«Si hay orejas puntiagudas, es un gato»",
+        "Una regla refleja lo que su autor imaginó"
+      ],
+      [
+        "Muchos ejemplos ya clasificados",
+        "El ordenador ajusta sus propias decisiones"
+      ],
+      [
+        "Entrenamiento",
+        "Ajustar los números hasta acertar más"
+      ],
+      [
+        "Modelo",
+        "Una fila de números que resume lo aprendido"
+      ],
+      [
+        "No «piensa»: sigue instrucciones",
+        "Instrucciones encontradas en los datos"
+      ],
+      [
+        "Falla en casos nuevos",
+        "La regla no imaginó ese caso"
+      ],
+      [
+        "¿Regla manual o modelo?",
+        "¿Qué datos vio cada uno?"
+      ],
+      [
+        "La calidad de los datos manda",
+        "Datos pobres, decisiones pobres"
+      ],
+      [
+        "Resumen",
+        "Reglas a mano o reglas aprendidas"
+      ]
+    ]
+  },
+  {
+    "file": "video-datos-aprendizaje.mp4",
+    "colors": [
+      "0x14261c",
+      "0x1e6f5c",
+      "0x8c5a12"
+    ],
+    "accent": "0x7be2a8",
+    "slides": [
+      [
+        "Datos y aprendizaje automático",
+        "Entrenar y probar son dos cosas distintas"
+      ],
+      [
+        "Datos de entrenamiento",
+        "Con los que el modelo aprende"
+      ],
+      [
+        "Datos reservados",
+        "Bajo llave hasta el final"
+      ],
+      [
+        "Precisión",
+        "Porcentaje de aciertos"
+      ],
+      [
+        "100 % entrenando no basta",
+        "Puede fallar en la realidad"
+      ],
+      [
+        "Sobreajuste",
+        "Memorizar la lista de respuestas"
+      ],
+      [
+        "k = 1 se lo aprende todo",
+        "Incluso los errores de etiquetado"
+      ],
+      [
+        "k mayor mira la tendencia",
+        "Y generaliza mejor"
+      ],
+      [
+        "Mide siempre con datos nuevos",
+        "Si no, te engañas"
+      ],
+      [
+        "Resumen",
+        "Entrena con unos, juzga con otros"
+      ]
+    ]
+  },
+  {
+    "file": "video-redes-neuronales.mp4",
+    "colors": [
+      "0x241328",
+      "0x5c2a4a",
+      "0xb3541e"
+    ],
+    "accent": "0xff9de2",
+    "slides": [
+      [
+        "Redes neuronales",
+        "Entradas por pesos, más sesgo"
+      ],
+      [
+        "Pesos",
+        "Qué entrada importa más"
+      ],
+      [
+        "Sesgo",
+        "Desplaza la decisión"
+      ],
+      [
+        "Capas ocultas",
+        "Fronteras curvas, no solo rectas"
+      ],
+      [
+        "Predecir, comparar, corregir",
+        "El ciclo básico del aprendizaje"
+      ],
+      [
+        "El error es la brújula",
+        "Dice qué rumbo tomar"
+      ],
+      [
+        "Época tras época",
+        "El error baja poco a poco"
+      ],
+      [
+        "Aprendizaje profundo",
+        "Muchas capas y muchos datos"
+      ],
+      [
+        "Sin magia",
+        "Multiplicar, sumar y corregir"
+      ],
+      [
+        "Resumen",
+        "Los pesos aprenden solos"
+      ]
+    ]
+  },
+  {
+    "file": "video-ia-generativa.mp4",
+    "colors": [
+      "0x1c1c22",
+      "0x3d4a24",
+      "0x8c5a12"
+    ],
+    "accent": "0xd8e26b",
+    "slides": [
+      [
+        "IA generativa",
+        "Predecir lo siguiente, una y otra vez"
+      ],
+      [
+        "Contar qué vino antes",
+        "En miles de textos leídos"
+      ],
+      [
+        "Elegir un fragmento",
+        "Y continuar desde ahí"
+      ],
+      [
+        "Cada elección bifurca",
+        "La historia puede ir por muchos caminos"
+      ],
+      [
+        "Tokens",
+        "Fragmentos de palabra"
+      ],
+      [
+        "Modelos de lenguaje actuales",
+        "La misma idea, otra escala"
+      ],
+      [
+        "Probable no es verdadero",
+        "El más probable no siempre acierta"
+      ],
+      [
+        "Por eso a veces «inventa»",
+        "Su trabajo es continuar, no comprobar"
+      ],
+      [
+        "Generar es continuar",
+        "Probabilidad tras probabilidad"
+      ],
+      [
+        "Resumen",
+        "Elige, añade, repite"
+      ]
+    ]
+  }
+]

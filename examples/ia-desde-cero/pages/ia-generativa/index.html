@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IA generativa — Inteligencia artificial desde cero</title>
+<link rel="stylesheet" href="../../assets/estilos.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lección 4</p>
+  <h1>IA generativa: predecir lo siguiente, una y otra vez</h1>
+  <p>Gran parte de la IA moderna consiste en una sola operación: contar, de
+  entre todo lo que ha leído, <strong>qué fragmento tiene más probabilidad
+  de venir a continuación</strong>. Y repetir: elige uno, lo añade, y vuelve
+  a predecir el siguiente.</p>
+  <p>Abajo hay un ejemplo minúsculo basado en <em>frecuencias</em>: el
+  programa ha «leído» una historia muchas veces y ha contado qué palabras
+  siguen a cada palabra. Tú eliges entre las opciones (con su probabilidad)
+  y la historia se bifurca. Los modelos de lenguaje actuales hacen lo mismo,
+  pero con miles de millones de parámetros en lugar de una tablita de
+  frecuencias, y eligiendo fragmentos de palabra llamados <em>tokens</em>.</p>
+
+  <section class="ejercicio">
+    <h3>Pruébalo: continúa la historia</h3>
+    <div class="story" id="story"></div>
+    <div class="choices" id="choices"></div>
+    <p><button type="button" id="restartBtn" class="secondary">Reiniciar la historia</button></p>
+    <div class="resultado" id="resultado"></div>
+  </section>
+
+  <video controls preload="metadata" src="../../media/video-ia-generativa.mp4"></video>
+
+  <h2>De esta tablita a un modelo de lenguaje</h2>
+  <p>La demostración anterior es deliberadamente pequeña para que se vea
+  funcionar. Un modelo de lenguaje actual es la misma idea con otra escala:
+  entrenado con enormes cantidades de texto, aprende probabilidades de
+  «qué token viene ahora» según todo el contexto anterior. Cuando además
+  responde siguiendo instrucciones y con retroalimentación humana durante
+  el entrenamiento, lo que era una máquina de completar textos se convierte
+  en un asistente. Los errores también se explican así: si la continuación
+  más probable no es la verdadera, el modelo «inventa» con total seguridad,
+  porque su trabajo es elegir lo más probable, no comprobar hechos.</p>
+  <p class="siguiente"><a href="../portada/index.html">Volver a la portada</a></p>
+  <script src="ejercicio.js"></script>
+</main>
+</body>
+</html>

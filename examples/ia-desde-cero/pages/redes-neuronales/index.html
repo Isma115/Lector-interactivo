@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Redes neuronales — Inteligencia artificial desde cero</title>
+<link rel="stylesheet" href="../../assets/estilos.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lección 3</p>
+  <h1>Redes neuronales: pesos que aprenden</h1>
+  <p>Piensa en una neurona como una calculadora con opiniones. Recibe unos
+  números (sus <strong>entradas</strong>), los multiplica por unos números
+  llamados <strong>pesos</strong> (qué importancia tiene cada entrada), los
+  suma, y produce una salida entre 0 y 1. Ahí también vive un número extra,
+  el <strong>sesgo</strong>, que desplaza la decisión.</p>
+  <p>Una neurona sola solo sabe trazar una frontera recta. Al apilar
+  neuronas en capas —las de en medio se llaman <strong>capas ocultas</strong>—
+  aparecen fronteras curvas y, con ellas, problemas como diagnosticar una
+  imagen. Eso, a gran escala, es el <strong>aprendizaje profundo</strong>.</p>
+  <p>¿Y quién fija los millones de pesos? Nadie a mano. Se <em>entrenan</em>:
+  el modelo predice, compara con la respuesta correcta, calcula cuánto se
+  equivocó (el <strong>error</strong>) y ajusta cada peso un poquito en la
+  dirección que reduce el error. Repetido miles de veces, el error baja.</p>
+
+  <section class="ejercicio">
+    <h3>Pruébalo 1: una neurona, en tus manos</h3>
+    <p>Mueve los pesos y el sesgo. El plano se colorea según lo que la
+    neurona respondería a cada pareja de entradas (x₁, x₂): ámbar es «sí»,
+    azul es «no». Con dos pesos solo puedes dibujar una frontera recta.</p>
+    <svg class="plot" id="heatmap" viewBox="0 0 560 300" role="img" aria-label="Plano coloreado por la neurona"></svg>
+    <label for="w1">Peso de x₁ (w₁): <span id="w1Valor"></span></label>
+    <input type="range" id="w1" min="-2" max="2" step="0.1" value="1.2">
+    <label for="w2">Peso de x₂ (w₂): <span id="w2Valor"></span></label>
+    <input type="range" id="w2" min="-2" max="2" step="0.1" value="-0.4">
+    <label for="sesgo">Sesgo (b): <span id="sesgoValor"></span></label>
+    <input type="range" id="sesgo" min="-2" max="2" step="0.1" value="-0.3">
+    <label for="x1">Entrada x₁: <span id="x1Valor"></span></label>
+    <input type="range" id="x1" min="0" max="1" step="0.05" value="0.8">
+    <label for="x2">Entrada x₂: <span id="x2Valor"></span></label>
+    <input type="range" id="x2" min="0" max="1" step="0.05" value="0.3">
+    <div class="resultado" id="salidaNeurona"></div>
+  </section>
+
+  <section class="ejercicio">
+    <h3>Pruébalo 2: entrena una red pequeña (2 → 3 → 1) con XOR</h3>
+    <p>El problema: decir si exactamente una de dos entradas está activada
+    (XOR). Ninguna frontera recta lo resuelve: hacen falta las neuronas
+    ocultas. Pulsa «Avanzar entrenamiento» y observa cómo cambian los pesos
+    (el grosor de las líneas), las predicciones y el error medio.
+    Reinicia cuando quieras y vuelve a entrenarla.</p>
+    <svg class="plot" id="redSvg" viewBox="0 0 560 300" role="img" aria-label="Red de neuronas 2 entradas, 3 ocultas, 1 salida"></svg>
+    <svg class="plot" id="errorSvg" viewBox="0 0 560 180" role="img" aria-label="Evolución del error"></svg>
+    <p>
+      <button type="button" id="pasoBtn">Avanzar entrenamiento (100 épocas)</button>
+      <button type="button" id="reiniciarBtn" class="secondary">Reiniciar</button>
+    </p>
+    <div class="resultado" id="salidaRed"></div>
+  </section>
+
+  <video controls preload="metadata" src="../../media/video-redes-neuronales.mp4"></video>
+
+  <p>Sin otra magia: multiplicar, sumar, comparar y corregir. La parte
+  «profunda» es repetir ese ciclo en redes con muchas capas y muchos datos.
+  La siguiente lección cambia de problema: ya no clasificar, sino generar.</p>
+  <p class="siguiente"><a href="../ia-generativa/index.html">Siguiente: IA generativa y modelos de lenguaje →</a></p>
+  <script src="ejercicio.js"></script>
+</main>
+</body>
+</html>

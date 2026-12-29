@@ -1,0 +1,11 @@
+{
+  "format": "libi",
+  "version": 1,
+  "id": "15e755f1-55e8-4ed5-ae1d-861aa075e91c",
+  "title": "Inteligencia artificial desde cero",
+  "startPage": "portada",
+  "pages": [
+    { "id": "portada", "title": "Portada", "path": "pages/portada/index.html" },
+    { "id": "aprendizaje-automatico", "title": "Datos y aprendizaje automático", "path": "pages/aprendizaje-automatico/index.html" }
+  ]
+}

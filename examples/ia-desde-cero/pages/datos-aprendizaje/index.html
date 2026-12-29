@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Datos y aprendizaje automático — Inteligencia artificial desde cero</title>
+<link rel="stylesheet" href="../../assets/estilos.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lección 2</p>
+  <h1>Datos y aprendizaje automático: entrenar, probar… y no memorizar</h1>
+  <p>Un modelo se entrena con unos datos y se usa con otros que nunca ha
+  visto. Por eso los datos se dividen en dos grupos:</p>
+  <ul>
+    <li><strong>Datos de entrenamiento</strong> — los ejemplos con los que el modelo aprende.</li>
+    <li><strong>Datos reservados (de prueba)</strong> — se guardan bajo llave y solo se usan al final, para medir cómo le irá con casos nuevos.</li>
+  </ul>
+  <p>La <strong>precisión</strong> es simplemente el porcentaje de aciertos.
+  Un modelo puede tener el 100 % en los datos con los que entrenó y aun así
+  fallar en datos nuevos. Eso tiene nombre: <strong>sobreajuste</strong> o
+  memorización. El modelo se aprendió la lista de respuestas en vez de la
+  idea que hay detrás.</p>
+  <p>Lo verás con un clasificador sencillo: dados dos tipos de puntos en un
+  plano (● y ▲), decide la clase de un punto nuevo mirando a sus vecinos más
+  cercanos. Si miras solo al vecino más cercano (k = 1), memorizas hasta los
+  errores de la lista. Si miras a varios vecinos (k mayor), el modelo
+  «generaliza»: se fija en la tendencia, no en cada punto.</p>
+
+  <section class="ejercicio">
+    <h3>Pruébalo: memorizar o generalizar</h3>
+    <p>Los puntos de colores son el entrenamiento (incluye, a propósito,
+    algunos puntos mal etiquetados: errores reales de la lista). Los puntos
+    huecos son datos reservados: nadie los ha visto al entrenar.</p>
+    <svg class="plot" id="plot" viewBox="0 0 560 340" role="img" aria-label="Puntos de dos clases en un plano"></svg>
+    <label>
+      <input type="radio" name="modo" value="memorizar" id="modoMemorizar"> Memorizar: mirar solo al vecino más cercano (k = 1)
+    </label>
+    <label>
+      <input type="radio" name="modo" value="generalizar" id="modoGeneralizar" checked> Generalizar: mirar a los k vecinos más cercanos
+    </label>
+    <label for="kSlider">Vecinos (k): <span id="kValor">5</span></label>
+    <input type="range" id="kSlider" min="1" max="9" step="2" value="5">
+    <p><button type="button" id="probarBtn">Probar con los datos reservados</button></p>
+    <div class="resultado" id="resultado">Todavía no has probado el modelo.</div>
+  </section>
+
+  <video controls preload="metadata" src="../../media/video-datos-aprendizaje.mp4"></video>
+
+  <p>La lección práctica: mide siempre con datos reservados, y sospecha de
+  cualquier modelo que presuma de un 100 % perfecto en sus propios apuntes.
+  En el mundo real, las etiquetas también vienen con errores, igual que en
+  este ejercicio.</p>
+  <p class="siguiente"><a href="../redes-neuronales/index.html">Siguiente: Redes neuronales y aprendizaje profundo →</a></p>
+  <script src="ejercicio.js"></script>
+</main>
+</body>
+</html>

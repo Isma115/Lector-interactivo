@@ -1,0 +1,11 @@
+﻿Equipo: ADMIN (HP Pavilion Gaming Laptop 15-ec1xxx)
+CPU: AMD Ryzen 5 4600H with Radeon Graphics         
+RAM: 19 GB
+Windows: Microsoft Windows 10 Pro build 19045
+Disco: KINGSTON SA400S37480G (SSD)
+Aplicación: C:\Users\SERVIDOR\AppData\Local\Temp\opencode\check-t7\stage-proyecto\out\LectorInteractivo-win32-x64\LectorInteractivo.exe (versión 0.1.0)
+Libro de referencia: C:\Users\SERVIDOR\AppData\Local\Temp\opencode\check-t9\libro-referencia-5gib.libi (5406311631 bytes)
+Destinos: 30 de 260 páginas, sin visitas previas, excluida la inicial
+Apertura inicial (confirmación en diálogo -> portada lista): 925 ms
+p95 (valor 29 de 30): 182 ms
+Resultado: p95 <= 1000 ms (objetivo cumplido)

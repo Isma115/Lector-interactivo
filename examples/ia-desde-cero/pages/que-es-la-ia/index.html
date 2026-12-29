@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Qué es la IA — Inteligencia artificial desde cero</title>
+<link rel="stylesheet" href="../../assets/estilos.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lección 1</p>
+  <h1>Qué es la IA: reglas escritas a mano frente a aprender de ejemplos</h1>
+  <p>Un ordenador no entiende el mundo: sigue instrucciones. La diferencia
+  está en <strong>quién escribe esas instrucciones</strong>.</p>
+  <h2>La manera clásica: escribir la regla</h2>
+  <p>Si queremos un programa que separe perros de gatos en una foto, la
+  manera clásica es que una persona escriba la regla: «si hay orejas
+  puntiagudas y bigotes, es un gato». El programa acierta mientras la regla
+  se cumpla, y falla en cuanto aparece un caso que no imaginamos.</p>
+  <h2>La otra manera: aprender de ejemplos</h2>
+  <p>La vía moderna es darle al programa muchos ejemplos ya clasificados
+  (esto es un perro, esto es un gato) y dejar que <em>ajuste</em> sus propias
+  decisiones para acertar en esos ejemplos. A ese ajuste se le llama
+  <strong>entrenamiento</strong>, y al resultado, un <strong>modelo</strong>:
+  un conjunto de números que resume lo aprendido.</p>
+  <p>Un modelo no «piensa»: es una regla, pero encontrada por el ordenador
+  a partir de datos, no escrita a mano. Cuando el modelo se equivoca en un
+  ejemplo nuevo, no es que se «ofenda»: es que la fila de números no resume
+  bien ese caso.</p>
+
+  <section class="ejercicio" id="ejercicio">
+    <h3>Pruébalo: separar perros y gatos solo con el peso</h3>
+    <p>Tenemos mascotas con su peso en kilos. Los puntos rellenos son
+    ejemplos para aprender; los huecos, mascotas nuevas para clasificar.
+    Primero escribe tú la regla: mueve el umbral y comprueba cuántas
+    acierta. Después pulsa «Entrenar» y deja que el modelo encuentre el
+    mejor umbral a partir de los ejemplos.</p>
+    <svg class="plot" id="plot" viewBox="0 0 560 300" role="img" aria-label="Gráfico de peso frente a clase"></svg>
+    <label for="umbral">Regla manual: es perro si el peso es de <span id="umbralValor">12</span> kg o más</label>
+    <input type="range" id="umbral" min="2" max="28" step="1" value="12">
+    <p>
+      <button type="button" id="entrenarBtn">Entrenar el modelo</button>
+      <button type="button" id="nuevaMascotaBtn" class="secondary">Clasificar mascota nueva</button>
+    </p>
+    <div class="resultado" id="resultado"></div>
+  </section>
+
+  <video controls preload="metadata" src="../../media/video-que-es-la-ia.mp4"></video>
+
+  <p>Quédate con esta idea: una regla escrita a mano refleja lo que su autor
+  imaginó; un modelo refleja los datos que vio. Por eso la calidad de los
+  datos importa tanto como el algoritmo, como verás en la siguiente lección.</p>
+  <p class="siguiente"><a href="../datos-aprendizaje/index.html">Siguiente: Datos y aprendizaje automático →</a></p>
+  <script src="ejercicio.js"></script>
+</main>
+</body>
+</html>

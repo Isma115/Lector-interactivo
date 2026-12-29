@@ -1,0 +1,39 @@
+{
+  "format": "libi",
+  "version": 1,
+  "id": "9fe357bf-39ef-4ff1-99da-2c308a7055ab",
+  "title": "Mecánica básica · El automóvil en movimiento",
+  "startPage": "palanca",
+  "pages": [
+    {
+      "id": "palanca",
+      "title": "La fuerza de una llave",
+      "path": "palanca.html"
+    },
+    {
+      "id": "motor",
+      "title": "Del pistón al giro",
+      "path": "motor.html"
+    },
+    {
+      "id": "cambio",
+      "title": "La caja de cambios",
+      "path": "cambio.html"
+    },
+    {
+      "id": "rueda",
+      "title": "Del giro al camino",
+      "path": "rueda.html"
+    },
+    {
+      "id": "freno",
+      "title": "La energía al frenar",
+      "path": "freno.html"
+    },
+    {
+      "id": "suspension",
+      "title": "El rebote del muelle",
+      "path": "suspension.html"
+    }
+  ]
+}
